@@ -250,3 +250,20 @@ body .driver-popover .driver-popover-footer-btn.driver-popover-next-btn,
 .driver-popover-dashboard-home .driver-popover-arrow {
   display: none !important;
 }
+
+/* Ensure Sonner toast notifications render prominently above any driver overlay/popovers */
+[data-sonner-toaster] {
+  z-index: 1000000010 !important;
+}
+[data-sonner-toast] {
+  background-color: #ffffff !important;
+  color: #181818 !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 40, 50, 0.22), 0 0 0 1px rgba(0, 88, 100, 0.12) !important;
+}
+[data-sonner-toast] [data-title] {
+  color: #181818 !important;
+  font-weight: 600 !important;
+}
+[data-sonner-toast] [data-description] {
+  color: #4B5563 !important;
+}

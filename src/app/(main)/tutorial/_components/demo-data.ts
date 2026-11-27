@@ -89,16 +89,6 @@ export const DEMO_ONGOING_JOBS: DemoJobItem[] = [
     when: "Ready to Hire",
   },
   {
-    _id: "demo_confirm",
-    serviceName: "Alarm System",
-    description: "My Alarm System is not working, I think its broken.",
-    status: "Ongoing",
-    postedDate: "Yesterday",
-    actionText: "Confirm Expert",
-    when: "Researching Options",
-    applyCount: 3,
-  },
-  {
     _id: "demo_ongoing",
     serviceName: "Appliance Installation",
     description: "My TV needs to be installed on the wall. I need it urgent today",

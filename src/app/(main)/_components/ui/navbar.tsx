@@ -162,7 +162,7 @@ export default function Navbar() {
                       initials
                     )}
                   </span>
-                  <span className="hidden w-[100px] text-base truncate font-medium tracking-[-0.018em] text-[#181818] sm:inline">
+                  <span className="hidden w-fit text-base truncate font-medium tracking-[-0.018em] text-[#181818] sm:inline">
                     {displayName}
                   </span>
                   <ChevronDown

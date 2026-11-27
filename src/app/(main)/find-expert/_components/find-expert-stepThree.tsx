@@ -279,6 +279,7 @@ export default function FindExpertStepThree({ stepOneData, stepTwoData, matchedP
         open={isDisclaimerOpen}
         onOpenChange={setIsDisclaimerOpen}
         onConfirm={handleConfirmDisclaimer}
+        isSubmitting={isPending}
       />
       <SuccessDialog
         open={isSuccessOpen}

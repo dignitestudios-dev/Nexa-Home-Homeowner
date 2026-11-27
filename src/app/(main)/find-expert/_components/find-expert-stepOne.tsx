@@ -33,7 +33,7 @@ const ACCEPTED_TYPES = {
 
 const schema = z.object({
   categoryId: z.string().min(1, "Please select a service"),
-  description: z.string().min(1, "Description is required").max(500, "Description must be 500 characters or less"),
+  description: z.string().trim().min(1, "Description is required").max(500, "Description must be 500 characters or less"),
   when: z.string().min(1, "Please select when"),
   addressId: z.string().min(1, "Please select a location"),
   jobType: z.enum(["one-time", "recurring"]),
@@ -96,7 +96,7 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
 
   // Sync RHF → parent state on every change
   const watched = watch();
-  
+
   const categoryId = watch("categoryId");
   const addressId = watch("addressId");
   const { data: adData } = useGetAdFeed(categoryId, addressId);
@@ -570,7 +570,8 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
               {/* Contact Preferences */}
               <div className="flex flex-col gap-3.5">
                 <h3 className="font-medium text-base leading-[22px] text-black">Contact Preferences <span className="text-red-500">*</span></h3>
-                <p className="text-[#18181899] text-base">Select your preferred way to be contacted.</p>
+                <p className="text-[#18181899] text-base">
+                  Select your preferred way to be contacted. You can choose both options.</p>
                 <div className="mt-2 flex flex-col gap-5">
                   <label className="flex cursor-pointer items-center gap-3">
                     <input type="checkbox" {...register("contactCall")} className="h-[18px] w-[18px] rounded text-[#005864] focus:ring-[#005864]" />

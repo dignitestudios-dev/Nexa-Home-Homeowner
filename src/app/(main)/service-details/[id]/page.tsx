@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Loader2, MapPin, Star, BadgeCheck, Trash2, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Loader2, MapPin, Star, BadgeCheck, Trash2, AlertTriangle, CircleCheckBig, Trash } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -288,7 +288,7 @@ const ServiceDetails = () => {
               type="button"
               onClick={() => setDeleteDialogOpen(true)}
               className="flex size-[38px] items-center justify-center rounded-full bg-red-50 text-red-500 hover:bg-red-100 transition-colors"
-              title="Delete Job"
+              title="Delete Request"
             >
               <Trash2 className="size-4" strokeWidth={1.8} />
             </button>
@@ -550,9 +550,9 @@ const ServiceDetails = () => {
                   setValidationError("");
                   setConfirmOpen(true);
                 }}
-                className="h-12 w-full rounded-[12px] bg-[#005864] hover:bg-[#004752] text-white text-sm sm:text-base font-semibold"
+                className="h-12 w-full rounded-[12px] bg-[#005864] hover:bg-[#004752] text-white text-sm sm:text-base font-semibold flex items-center gap-2"
               >
-                Mark As Completed
+                <CircleCheckBig /> <span>Mark As Completed</span>
               </Button>
             ) : null}
           </div>
@@ -597,7 +597,7 @@ const ServiceDetails = () => {
             </DialogTitle>
             <DialogDescription className="mt-2 text-sm sm:text-base font-normal text-[#565656] text-center leading-[22px]">
               {appliedProviders.length > 0
-                ? "Please select the expert who completed the job."
+                ? "Please select the expert who completed this service."
                 : "Are you sure you want to mark this job as completed?"}
             </DialogDescription>
           </div>
@@ -615,8 +615,8 @@ const ServiceDetails = () => {
                       setValidationError("");
                     }}
                     className={`flex items-center justify-between gap-3 p-3.5 rounded-[14px] border cursor-pointer transition-all ${isSelected
-                        ? "border-[#005864] bg-[#005864]/[0.03] shadow-xs"
-                        : "border-[#E5E7EB] hover:border-gray-300 bg-white"
+                      ? "border-[#005864] bg-[#005864]/[0.03] shadow-xs"
+                      : "border-[#E5E7EB] hover:border-gray-300 bg-white"
                       }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -658,8 +658,8 @@ const ServiceDetails = () => {
                     {/* Radio Indicator */}
                     <div
                       className={`size-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${isSelected
-                          ? "border-[#005864] bg-white"
-                          : "border-gray-300 bg-white"
+                        ? "border-[#005864] bg-white"
+                        : "border-gray-300 bg-white"
                         }`}
                     >
                       {isSelected && (
@@ -747,19 +747,19 @@ const ServiceDetails = () => {
         <DialogContent className="sm:max-w-[360px] p-0 border-none rounded-[16px] overflow-hidden min-h-[251px]">
           <div className="relative flex flex-col items-center justify-center bg-white px-5 pt-8 pb-6 h-full">
             <div className="flex items-center justify-center mb-[14px]">
-              <AlertTriangle
-                className="h-[42px] w-[42px]"
-                fill="#FF0000"
-                color="#ffffff"
-                strokeWidth={1.5}
+                <Trash
+                className="h-[52px] w-[52px] bg-red-200 rounded-4xl p-2"
+                // fill="#FF0000"
+                color="#FF0000"
+                strokeWidth={1}
               />
             </div>
 
             <DialogTitle className="text-[24px] font-bold leading-[30px] text-[#181818] mb-2 text-center capitalize font-sans">
-              Delete Job
+              Delete Request
             </DialogTitle>
             <DialogDescription className="text-[16px] leading-[20px] text-[#565656] text-center max-w-[260px] font-sans mb-[27px]">
-              Are you sure you want to delete this job request?
+              Are you sure you want to delete this service request? This action cannot be undone.
             </DialogDescription>
 
             <div className="flex w-full gap-3 justify-center px-1">

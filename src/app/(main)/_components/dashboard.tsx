@@ -198,7 +198,7 @@ const Dashboard = (props: Props) => {
         startDashboardTour({
           userId,
           handleTabChange,
-          initialStepIndex: 8,
+          initialStepIndex: 7,
         });
       }, 400);
       return () => clearTimeout(timer);
@@ -208,7 +208,7 @@ const Dashboard = (props: Props) => {
         startDashboardTour({
           userId,
           handleTabChange,
-          initialStepIndex: 7,
+          initialStepIndex: 6,
         });
       }, 400);
       return () => clearTimeout(timer);

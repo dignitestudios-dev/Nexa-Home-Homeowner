@@ -14,12 +14,14 @@ interface DisclaimerDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
+  isSubmitting?: boolean;
 }
 
 export default function DisclaimerDialog({
   open,
   onOpenChange,
   onConfirm,
+  isSubmitting,
 }: DisclaimerDialogProps) {
   const [consentChecked, setConsentChecked] = useState(false);
 
@@ -70,18 +72,18 @@ export default function DisclaimerDialog({
                 className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#005864] accent-[#005864] cursor-pointer"
               />
               <span className="text-[13px] leading-[18px] text-[rgba(24,24,24,0.7)]">
-                I expressly consent to be contacted about my project by up to five (5) service providers at the number or email I provided — by call, text (msg &amp; data rates may apply), or email, including automated calls or texts. Consent is not a condition of using NexaHome.
+                I expressly consent to be contacted about my project by up to five (5) service providers at the number or email I provided — by call, text (message &amp; data rates may apply), or email, including automated calls or texts. Consent is not a condition of using NexaHome.
               </span>
             </label>
 
             <div className="w-full">
               <Button
                 type="button"
-                disabled={!consentChecked}
+                disabled={!consentChecked || isSubmitting}
                 className="h-[48px] w-full rounded-[12px] bg-[#005864] text-[16px] text-white font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={onConfirm}
               >
-                OK
+                {isSubmitting ? "Please wait..." : "OK"}
               </Button>
             </div>
           </div>

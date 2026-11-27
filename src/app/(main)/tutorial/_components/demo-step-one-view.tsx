@@ -104,9 +104,8 @@ export default function DemoStepOneView({
                       className="flex w-full items-center gap-2 px-3 py-2.5 text-base text-[#181818] hover:bg-[#F8F8F8] transition-colors"
                     >
                       <Check
-                        className={`size-4 text-[#005864] ${
-                          data.categoryId === cat._id ? "opacity-100" : "opacity-0"
-                        }`}
+                        className={`size-4 text-[#005864] ${data.categoryId === cat._id ? "opacity-100" : "opacity-0"
+                          }`}
                       />
                       {cat.name}
                     </button>
@@ -221,7 +220,8 @@ export default function DemoStepOneView({
               <h3 className="font-medium text-base leading-[22px] text-black">
                 Contact Preferences <span className="text-red-500">*</span>
               </h3>
-              <p className="text-[#18181899] text-base">Select your preferred way to be contacted.</p>
+              <p className="text-[#18181899] text-base">
+                Select your preferred way to be contacted. You can choose both options.</p>
               <div className="mt-2 flex flex-col gap-5">
                 <label className="flex cursor-pointer items-center gap-3">
                   <input
