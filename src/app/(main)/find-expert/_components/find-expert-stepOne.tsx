@@ -33,7 +33,7 @@ const ACCEPTED_TYPES = {
 
 const schema = z.object({
   categoryId: z.string().min(1, "Please select a service"),
-  description: z.string().min(1, "Description is required").max(500, "Description must be 500 characters or less"),
+  description: z.string().trim().min(1, "Description is required").max(500, "Description must be 500 characters or less"),
   when: z.string().min(1, "Please select when"),
   addressId: z.string().min(1, "Please select a location"),
   jobType: z.enum(["one-time", "recurring"]),
@@ -96,7 +96,7 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
 
   // Sync RHF → parent state on every change
   const watched = watch();
-  
+
   const categoryId = watch("categoryId");
   const addressId = watch("addressId");
   const { data: adData } = useGetAdFeed(categoryId, addressId);
@@ -144,7 +144,12 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
     return new Date(t.getFullYear(), t.getMonth(), 1);
   });
 
-  const { data: categoryData, isLoading: isCategoriesLoading } = useGetCategories({ page: categoryPage, limit: 15, search: debouncedSearch });
+  const { data: categoryData, isLoading: isCategoriesLoading } = useGetCategories({
+    page: categoryPage,
+    limit: 15,
+    search: debouncedSearch,
+    ...(data.parentCategoryId ? { parentId: data.parentCategoryId } : {}),
+  });
   const { data: addressData } = useGetAddresses();
   const addresses = addressData?.data?.addresses ?? [];
   const addressOptions = addresses.map((a) => ({ label: `${a.label}: ${a.address}, ${a.city}`, value: a._id }));
@@ -289,7 +294,21 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
-            {/* Category */}
+            {/* Parent Category (Read-only when pre-selected from Dashboard) */}
+            {data.parentCategoryName && (
+              <div className="flex flex-col gap-2 w-full my-4">
+                <Label className="font-medium text-base leading-[18px]">Category</Label>
+                <input
+                  type="text"
+                  readOnly
+                  disabled
+                  value={data.parentCategoryName}
+                  className="flex h-12 w-full items-center rounded-[12px] bg-[#F8F8F8] border border-slate-200/70 px-4 text-base text-[#181818]/70 shadow-[0_1px_2px_rgba(0,0,0,0.05)] cursor-not-allowed select-none focus:outline-none"
+                />
+              </div>
+            )}
+
+            {/* Category / Subcategory */}
             <div className="flex flex-col gap-2 w-full my-4">
               <Label className="font-medium text-base leading-[18px]">Select Service <span className="text-red-500">*</span></Label>
               <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
@@ -570,7 +589,8 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
               {/* Contact Preferences */}
               <div className="flex flex-col gap-3.5">
                 <h3 className="font-medium text-base leading-[22px] text-black">Contact Preferences <span className="text-red-500">*</span></h3>
-                <p className="text-[#18181899] text-base">Select your preferred way to be contacted.</p>
+                <p className="text-[#18181899] text-base">
+                  Select your preferred way to be contacted. You can choose both options.</p>
                 <div className="mt-2 flex flex-col gap-5">
                   <label className="flex cursor-pointer items-center gap-3">
                     <input type="checkbox" {...register("contactCall")} className="h-[18px] w-[18px] rounded text-[#005864] focus:ring-[#005864]" />

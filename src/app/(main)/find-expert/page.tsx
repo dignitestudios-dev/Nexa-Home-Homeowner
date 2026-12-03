@@ -14,6 +14,8 @@ export type JobType = "one-time" | "recurring";
 export interface StepOneData {
   categoryId: string;
   categoryName: string;
+  parentCategoryId?: string;
+  parentCategoryName?: string;
   description: string;
   when: string;
   addressId: string;
@@ -91,6 +93,8 @@ const FindExpert = () => {
     categoryName:
       searchParams.get("categoryName") ??
       (isTutorial ? "Landscaping & Lawn Care" : ""),
+    parentCategoryId: searchParams.get("parentCategoryId") ?? "",
+    parentCategoryName: searchParams.get("parentCategoryName") ?? "",
     description: isTutorial
       ? "Need weekly front and backyard lawn mowing, precision edging, and shrub trimming."
       : "",

@@ -115,13 +115,7 @@ export const createTutorialDriver = (options?: {
             description: "You can restart the tutorial anytime from Settings -> App Tutorial.",
           });
           if (typeof window !== "undefined") {
-            if (window.location.pathname.startsWith("/tutorial")) {
-              window.location.href = "/dashboard";
-            } else {
-              const url = new URL(window.location.href);
-              url.searchParams.delete("startTutorial");
-              window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
-            }
+            window.location.href = "/dashboard";
           }
         }
       };
@@ -221,24 +215,9 @@ export const TUTORIAL_STEPS = {
     },
   },
 
-  // Popup 6: Action Required / Confirm Expert
-  JOB_ACTION_CONFIRM: {
-    element: "#tutorial-job-card-1",
-    popover: {
-      title: createTutorialStepTitle("Action Required", "Confirm Expert"),
-      description: `
-        <div class="space-y-2">
-          <p>Experts are interested in your job! Once you’ve decided who to hire, open the job and confirm your Expert.</p>
-        </div>
-      `,
-      side: "bottom" as const,
-      align: "center" as const,
-    },
-  },
-
-  // Popup 7: Active Status / Appliance Installation
+  // Popup 6: Active Status / Appliance Installation
   JOB_ACTIVE_STATUS: {
-    element: "#tutorial-job-card-2",
+    element: "#tutorial-job-card-1",
     popover: {
       title: createTutorialStepTitle("Active Status", "Appliance Installation"),
       description: `

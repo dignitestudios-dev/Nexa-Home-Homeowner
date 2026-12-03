@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useGetAddresses, type Category } from "@/features/user/hooks";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -24,6 +24,9 @@ type Props = {
   setCategoryPage: React.Dispatch<React.SetStateAction<number>>;
   totalPages: number;
   onCategoryClick: (path: string) => void;
+  selectedParentCategory: Category | null;
+  onSelectParentCategory: (category: Category) => void;
+  onBackToParents: () => void;
 };
 
 const CategoriesTab = ({
@@ -36,9 +39,23 @@ const CategoriesTab = ({
   setCategoryPage,
   totalPages,
   onCategoryClick,
+  selectedParentCategory,
+  onSelectParentCategory,
+  onBackToParents,
 }: Props) => {
-  const handleCategoryClick = (id: string, name: string) => {
-    onCategoryClick(`/find-expert?categoryId=${encodeURIComponent(id)}&categoryName=${encodeURIComponent(name)}`);
+  const handleSubCategoryClick = (
+    id: string,
+    name: string,
+    parentId?: string,
+    parentName?: string
+  ) => {
+    const params = new URLSearchParams({
+      categoryId: id,
+      categoryName: name,
+    });
+    if (parentId) params.set("parentCategoryId", parentId);
+    if (parentName) params.set("parentCategoryName", parentName);
+    onCategoryClick(`/find-expert?${params.toString()}`);
   };
   const { data: addressData } = useGetAddresses();
   const defaultAddress = addressData?.data?.addresses.find((addr) => addr.isDefault);
@@ -65,7 +82,7 @@ const CategoriesTab = ({
               return (
                 <div
                   key={title}
-                  onClick={() => isCategory ? handleCategoryClick(item._id, item.name) : undefined}
+                  onClick={() => isCategory ? handleSubCategoryClick(item._id, item.name) : undefined}
                   className={cn(
                     "min-w-[231px] snap-start overflow-hidden rounded-[12px] bg-white shadow-sm border border-slate-200",
                     isCategory && "cursor-pointer hover:shadow-md transition-shadow duration-200"
@@ -117,10 +134,31 @@ const CategoriesTab = ({
       }
       {/* Categories Grid */}
       <div className="space-y-6 mt-10">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-2xl font-semibold text-slate-950">
-            Popular services near you
-          </h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          {selectedParentCategory ? (
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={onBackToParents}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#005864] shadow-xs hover:bg-[#005864]/5 transition-colors cursor-pointer"
+                aria-label="Back to parent categories"
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <div>
+                <h2 className="text-2xl font-semibold text-slate-950">
+                  {selectedParentCategory.name}
+                </h2>
+                <p className="text-sm text-slate-500">
+                  Select a service below to find an expert
+                </p>
+              </div>
+            </div>
+          ) : (
+            <h2 className="text-2xl font-semibold text-slate-950">
+              Popular services near you
+            </h2>
+          )}
         </div>
 
         {isCategoriesLoading ? (
@@ -138,12 +176,39 @@ const CategoriesTab = ({
               </div>
             ))}
           </div>
+        ) : categoryDocs.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-[12px] border border-slate-200 bg-white py-14 px-4 text-center">
+            <p className="text-base font-medium text-[#181818]">
+              {selectedParentCategory
+                ? `No services found under ${selectedParentCategory.name}.`
+                : "No categories found."}
+            </p>
+            {selectedParentCategory && (
+              <button
+                type="button"
+                onClick={onBackToParents}
+                className="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-[#005864] px-4 py-2 text-sm font-medium text-white hover:bg-[#004752] transition-colors cursor-pointer"
+              >
+                <ArrowLeft size={16} />
+                Back to Categories
+              </button>
+            )}
+          </div>
         ) : (
           <div className="grid gap-4 xl:grid-cols-5 lg:grid-cols-3 md:grid-cols-2">
             {categoryDocs.map((category) => (
               <div
                 key={category._id}
-                onClick={() => handleCategoryClick(category._id, category.name)}
+                onClick={() =>
+                  selectedParentCategory
+                    ? handleSubCategoryClick(
+                        category._id,
+                        category.name,
+                        selectedParentCategory._id,
+                        selectedParentCategory.name
+                      )
+                    : onSelectParentCategory(category)
+                }
                 className="overflow-hidden rounded-[12px] bg-white p-3 shadow-sm border border-slate-200 hover:shadow-md transition-shadow duration-200 cursor-pointer"
               >
                 <div className="h-[211px] rounded-lg bg-slate-100 overflow-hidden relative border border-slate-100">

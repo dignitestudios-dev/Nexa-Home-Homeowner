@@ -35,13 +35,43 @@ export default function ViewProfile() {
     .join('')
 
   const { mutate: updateProfile, isPending: isSaving } = useUpdateProfile({
+    onMutate: async (vars) => {
+      // Cancel any outgoing refetches so they don't overwrite our optimistic update
+      await queryClient.cancelQueries({ queryKey: ['userOwn'] })
+
+      // Snapshot the previous user value
+      const previousUserData = queryClient.getQueryData<GetOwnUserResponse>(['userOwn'])
+
+      // Optimistically update the cache with the new name
+      if (previousUserData?.data) {
+        queryClient.setQueryData<GetOwnUserResponse>(['userOwn'], {
+          ...previousUserData,
+          data: {
+            ...previousUserData.data,
+            name: vars.name,
+          },
+        })
+      }
+
+      // Close the modal immediately so the user sees the optimistic change in navbar and on page
+      setEditOpen(false)
+
+      // Return context with the snapshotted value
+      return { previousUserData }
+    },
+    onError: (err, vars, context) => {
+      // Rollback to previous state on failure
+      const ctx = context as { previousUserData?: GetOwnUserResponse } | undefined
+      if (ctx?.previousUserData) {
+        queryClient.setQueryData(['userOwn'], ctx.previousUserData)
+      }
+      toast.error('Failed to update profile. Please try again.')
+    },
     onSuccess: (data) => {
       if (data.success) {
         toast.success('Profile updated successfully!', {
           style: { backgroundColor: '#005864', color: 'white', border: 'none' },
         })
-        setEditOpen(false)
-        queryClient.invalidateQueries({ queryKey: ['userOwn'] })
       }
     },
   })
@@ -83,6 +113,10 @@ export default function ViewProfile() {
     }
     if (trimmedName.length < 2) {
       setNameError('Name must be at least 2 characters')
+      return
+    }
+    if (!/^[\p{L}\s'-]+$/u.test(trimmedName)) {
+      setNameError('Name can only contain letters, spaces, hyphens and apostrophes')
       return
     }
     if (photoError) {
@@ -272,10 +306,15 @@ export default function ViewProfile() {
                 value={name}
                 maxLength={30}
                 onChange={(e) => {
-                  const cleaned = e.target.value.replace(/[^a-zA-Z\s'-]/g, '')
-                  setName(cleaned)
-                  if (cleaned.trim().length < 2) {
+                  const val = e.target.value
+                  setName(val)
+                  const trimmed = val.trim()
+                  if (!trimmed) {
+                    setNameError('Name is required')
+                  } else if (trimmed.length < 2) {
                     setNameError('Name must be at least 2 characters')
+                  } else if (!/^[\p{L}\s'-]+$/u.test(val)) {
+                    setNameError('Name can only contain letters, spaces, hyphens and apostrophes')
                   } else {
                     setNameError('')
                   }

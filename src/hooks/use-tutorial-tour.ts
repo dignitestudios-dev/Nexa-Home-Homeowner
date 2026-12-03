@@ -51,7 +51,11 @@ export function useTutorialTour() {
         toast.info("Tutorial skipped", {
           description: "You can restart the tutorial anytime from Settings -> App Tutorial.",
         });
-        router.replace("/dashboard");
+        if (typeof window !== "undefined") {
+          window.location.href = "/dashboard";
+        } else {
+          router.replace("/dashboard");
+        }
       };
 
       const driverObj = createTutorialDriver({
@@ -161,11 +165,11 @@ export function useTutorialTour() {
           },
         },
 
-        // Step 5 (Popup 6): Action Required / Confirm Expert (Card 1)
+        // Step 5 (Popup 6): Active Status / Appliance Installation (Card 1)
         {
-          ...TUTORIAL_STEPS.JOB_ACTION_CONFIRM,
+          ...TUTORIAL_STEPS.JOB_ACTIVE_STATUS,
           popover: {
-            ...TUTORIAL_STEPS.JOB_ACTION_CONFIRM.popover,
+            ...TUTORIAL_STEPS.JOB_ACTIVE_STATUS.popover,
             nextBtnText: "Next Step →",
             prevBtnText: "← Back",
             onPrevClick: () => {
@@ -174,35 +178,15 @@ export function useTutorialTour() {
               });
             },
             onNextClick: () => {
-              waitForElement("#tutorial-job-card-2", () => {
+              handleTabChange("Completed");
+              waitForElement("#tutorial-completed-tab-btn", () => {
                 driverObj.drive(6);
               });
             },
           },
         },
 
-        // Step 6 (Popup 7): Active Status / Appliance Installation (Card 2)
-        {
-          ...TUTORIAL_STEPS.JOB_ACTIVE_STATUS,
-          popover: {
-            ...TUTORIAL_STEPS.JOB_ACTIVE_STATUS.popover,
-            nextBtnText: "Next Step →",
-            prevBtnText: "← Back",
-            onPrevClick: () => {
-              waitForElement("#tutorial-job-card-1", () => {
-                driverObj.drive(5);
-              });
-            },
-            onNextClick: () => {
-              handleTabChange("Completed");
-              waitForElement("#tutorial-completed-tab-btn", () => {
-                driverObj.drive(7);
-              });
-            },
-          },
-        },
-
-        // Step 7 (Popup 8): Review Flow / Completed
+        // Step 6 (Popup 7): Review Flow / Completed
         {
           ...TUTORIAL_STEPS.DASHBOARD_COMPLETED_TAB,
           popover: {
@@ -211,19 +195,19 @@ export function useTutorialTour() {
             prevBtnText: "← Back",
             onPrevClick: () => {
               handleTabChange("Ongoing");
-              waitForElement("#tutorial-job-card-2", () => {
-                driverObj.drive(6);
+              waitForElement("#tutorial-job-card-1", () => {
+                driverObj.drive(5);
               });
             },
             onNextClick: () => {
               waitForElement("#tutorial-find-expert-btn", () => {
-                driverObj.drive(8);
+                driverObj.drive(7);
               });
             },
           },
         },
 
-        // Step 8 (Popup 10): Discovery / Search for a Service (Find an Expert button)
+        // Step 7 (Popup 8): Discovery / Search for a Service (Find an Expert button)
         {
           ...TUTORIAL_STEPS.DISCOVERY_SEARCH,
           popover: {
@@ -232,7 +216,7 @@ export function useTutorialTour() {
             prevBtnText: "← Completed Tab",
             onPrevClick: () => {
               waitForElement("#tutorial-completed-tab-btn", () => {
-                driverObj.drive(7);
+                driverObj.drive(6);
               });
             },
             onNextClick: () => {

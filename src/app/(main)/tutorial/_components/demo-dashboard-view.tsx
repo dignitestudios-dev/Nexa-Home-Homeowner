@@ -132,8 +132,8 @@ export default function DemoDashboardView({
                 >
                   <span>{tab}</span>
                   {tab === "Ongoing" && (
-                    <span className="inline-flex items-center justify-center text-xs font-semibold px-1.5 min-w-[20px] h-5 rounded-full bg-[#FF0000] text-white">
-                      3
+                    <span className="inline-flex items-center justify-center text-xs font-semibold px-1.5 min-w-[20px] h-5 rounded-full bg-[#3D74FF] text-white">
+                      2
                     </span>
                   )}
                 </button>
@@ -152,10 +152,10 @@ export default function DemoDashboardView({
           <div className="flex items-center justify-between">
             <div className="space-y-1">
               <h3 className="text-xl font-bold text-[#181818]">
-                Ongoing Requests (3 Active Leads)
+                Ongoing Requests (2 Active Leads)
               </h3>
               <p className="text-sm text-slate-500">
-                These requests are currently out for quotes with 3 verified responses waiting for your confirmation.
+                These requests are currently active. You can track progress and mark completed when work is done.
               </p>
             </div>
           </div>

@@ -127,7 +127,11 @@ export default function TutorialFindExpertPage() {
     toast.info("Tutorial skipped", {
       description: "You can restart the tutorial anytime from Settings -> App Tutorial.",
     });
-    router.push("/dashboard");
+    if (typeof window !== "undefined") {
+      window.location.href = "/dashboard";
+    } else {
+      router.push("/dashboard");
+    }
   };
 
   const handleFinishTutorial = () => {
@@ -143,7 +147,11 @@ export default function TutorialFindExpertPage() {
     toast.success("Walkthrough completed! You're ready to find experts.", {
       description: "You can watch this tutorial anytime from Settings -> App Tutorial.",
     });
-    router.push("/dashboard");
+    if (typeof window !== "undefined") {
+      window.location.href = "/dashboard";
+    } else {
+      router.push("/dashboard");
+    }
   };
 
   // Start tutorial on page mount

@@ -31,7 +31,11 @@ export default function TutorialStepperHeader({
     toast.info("Tutorial skipped", {
       description: "You can restart the tutorial anytime from Settings -> App Tutorial.",
     });
-    router.push("/dashboard");
+    if (typeof window !== "undefined") {
+      window.location.href = "/dashboard";
+    } else {
+      router.push("/dashboard");
+    }
   };
 
   return (

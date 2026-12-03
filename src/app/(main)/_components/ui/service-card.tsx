@@ -55,7 +55,7 @@ export default function ServiceCard({
               onDelete(e, id);
             }}
             className="flex size-[34px] items-center justify-center rounded-full bg-red-50 text-red-500 hover:bg-red-100 transition-colors"
-            title="Delete Job"
+            title="Delete Request"
           >
             <Trash2 className="size-4" strokeWidth={1.8} />
           </button>
@@ -70,7 +70,7 @@ export default function ServiceCard({
       </div>
 
       {/* Title */}
-      <h3 className="text-[18px] line-clamp-1 w-[60%] break-all truncate font-semibold leading-[23px] text-[#1C1C1C]">
+      <h3 className="text-[18px] line-clamp-1 w-[45%] break-all truncate font-semibold leading-[23px] text-[#1C1C1C]">
         {serviceName}
       </h3>
 

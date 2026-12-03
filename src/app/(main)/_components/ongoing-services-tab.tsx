@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, AlertTriangle } from 'lucide-react'
+import { ChevronLeft, ChevronRight, AlertTriangle, Trash } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useGetJobs, useDeleteJob } from '@/features/user/hooks'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -32,15 +32,6 @@ const TUTORIAL_DUMMY_ONGOING = [
     status: "Ongoing" as const,
     postedDate: "Today",
     actionText: "Awaiting Response",
-  },
-  {
-    _id: "demo_confirm",
-    serviceName: "Alarm System",
-    description: "My Alarm System is not working, I think its broken.",
-    when: "Researching Options",
-    status: "Ongoing" as const,
-    postedDate: "Yesterday",
-    actionText: "Confirm Expert",
   },
   {
     _id: "demo_ongoing",
@@ -173,19 +164,19 @@ export default function OnGoingServicesTab({ tab, search, isTutorialMode = false
         <DialogContent className="sm:max-w-[360px] p-0 border-none rounded-[16px] overflow-hidden min-h-[251px]">
           <div className="relative flex flex-col items-center justify-center bg-white px-5 pt-8 pb-6 h-full">
             <div className="flex items-center justify-center mb-[14px]">
-              <AlertTriangle
-                className="h-[42px] w-[42px]"
-                fill="#FF0000"
-                color="#ffffff"
-                strokeWidth={1.5}
+              <Trash
+                className="h-[52px] w-[52px] bg-red-200 rounded-4xl p-2"
+                // fill="#FF0000"
+                color="#FF0000"
+                strokeWidth={1}
               />
             </div>
 
             <DialogTitle className="text-[24px] font-bold leading-[30px] text-[#181818] mb-2 text-center capitalize font-sans">
-              Delete Job
+              Delete Request
             </DialogTitle>
             <DialogDescription className="text-[16px] leading-[20px] text-[#565656] text-center max-w-[260px] font-sans mb-[27px]">
-              Are you sure you want to delete this job request?
+              Are you sure you want to delete this service request? This action cannot be undone.
             </DialogDescription>
 
             <div className="flex w-full gap-3 justify-center px-1">

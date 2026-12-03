@@ -20,7 +20,7 @@ const profileSchema = z.object({
     .string()
     .min(2, 'Name must be at least 2 characters')
     .max(30, 'Name must be at most 30 characters')
-    .regex(/^[a-zA-Z\s'-]+$/, 'Name can only contain letters, spaces, hyphens and apostrophes'),
+    .regex(/^[\p{L}\s'-]+$/u, 'Name can only contain letters, spaces, hyphens and apostrophes'),
   referralCode: z
     .string()
     .max(30, 'Referral code must be at most 30 characters')
@@ -157,11 +157,7 @@ const Profile = () => {
             <div className="space-y-2">
               <label className="text-sm font-medium text-[#181818]">Name</label>
               <Input
-                {...register('name', {
-                  onChange: (e) => {
-                    e.target.value = e.target.value.replace(/[^a-zA-Z\s'-]/g, '')
-                  }
-                })}
+                {...register('name')}
                 maxLength={30}
                 placeholder="John Doe"
                 className={inputClass}
