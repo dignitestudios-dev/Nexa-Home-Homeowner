@@ -131,6 +131,7 @@ export interface CategoryIcon {
 export interface Category {
   _id: string
   name: string
+  parentId?: string | null
   credits?: number | null
   icon?: CategoryIcon
   createdAt: string
@@ -148,10 +149,29 @@ export interface GetCategoriesResponse {
   success: boolean
   message: string
   data: Category[]
-  pagination: CategoryPagination
+  pagination?: CategoryPagination
 }
 
-export function useGetCategories(params: { page: number; limit: number; search?: string }) {
+export function useGetParentCategories(
+  params?: { page?: number; limit?: number; search?: string },
+  options?: { enabled?: boolean }
+) {
+  return useQuery<GetCategoriesResponse>({
+    queryKey: ['categories-parents', params],
+    queryFn: async () => {
+      const res = await apiClient.get<GetCategoriesResponse>('/category/parents', {
+        params,
+      })
+      return res.data
+    },
+    enabled: options?.enabled ?? true,
+  })
+}
+
+export function useGetCategories(
+  params: { page: number; limit: number; search?: string; parentId?: string },
+  options?: { enabled?: boolean }
+) {
   return useQuery<GetCategoriesResponse>({
     queryKey: ['categories', params],
     queryFn: async () => {
@@ -160,6 +180,7 @@ export function useGetCategories(params: { page: number; limit: number; search?:
       })
       return res.data
     },
+    enabled: options?.enabled ?? true,
   })
 }
 

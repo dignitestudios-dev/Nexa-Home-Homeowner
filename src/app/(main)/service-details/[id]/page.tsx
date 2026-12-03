@@ -330,9 +330,7 @@ const ServiceDetails = () => {
               <InfoRow label="Date Posted:" value={postedDate} />
               <InfoRow
                 label="Status:"
-                value={job.status
-                  .replace(/_/g, " ")
-                  .replace(/\b\w/g, (c) => c.toUpperCase())}
+                value={displayTag}
               />
               <InfoRow
                 label="Job Type:"

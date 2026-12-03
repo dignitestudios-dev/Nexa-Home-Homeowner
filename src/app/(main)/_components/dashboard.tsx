@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Search, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React from "react";
 import TopHeading from "./ui/top-heading";
-import { useGetOwnUser, useGetCategories, useGetAddresses, useSetDefaultAddress, useGetJobsCount, useGetRecentActivityCategories, useGetJobs } from "@/features/user/hooks";
+import { useGetOwnUser, useGetCategories, useGetParentCategories, useGetAddresses, useSetDefaultAddress, useGetJobsCount, useGetRecentActivityCategories, useGetJobs, type Category } from "@/features/user/hooks";
 import {
   Dialog,
   DialogContent,
@@ -112,20 +112,49 @@ const Dashboard = (props: Props) => {
     ? `${defaultAddress.label}, ${defaultAddress.zipCode}`
     : "Select Location";
 
-  // Paginated Categories state & query
+  // Paginated Parent Categories & Subcategories state & queries
   const [categoryPage, setCategoryPage] = useState(1);
-  const { data: categoryData, isLoading: isCategoriesLoading } = useGetCategories({
+  const [subCategoryPage, setSubCategoryPage] = useState(1);
+  const [selectedParentCategory, setSelectedParentCategory] = useState<Category | null>(null);
+
+  const { data: parentCategoryData, isLoading: isParentCategoriesLoading } = useGetParentCategories({
     page: categoryPage,
     limit: 15,
   });
 
-
+  const { data: subCategoryData, isLoading: isSubCategoriesLoading } = useGetCategories(
+    {
+      page: subCategoryPage,
+      limit: 15,
+      parentId: selectedParentCategory?._id,
+    },
+    { enabled: !!selectedParentCategory?._id }
+  );
 
   const { data: recentActivityData, isLoading: isRecentActivityLoading } = useGetRecentActivityCategories();
   const recentActivityCategories = recentActivityData?.data ?? [];
 
-  const categoryDocs = categoryData?.data || [];
-  const totalPages = categoryData?.pagination?.totalPages || 1;
+  const isCategoriesLoading = selectedParentCategory
+    ? isSubCategoriesLoading
+    : isParentCategoriesLoading;
+  const categoryDocs = selectedParentCategory
+    ? (subCategoryData?.data || [])
+    : (parentCategoryData?.data || []);
+  const activeCategoryPage = selectedParentCategory ? subCategoryPage : categoryPage;
+  const setActiveCategoryPage = selectedParentCategory ? setSubCategoryPage : setCategoryPage;
+  const totalPages = selectedParentCategory
+    ? (subCategoryData?.pagination?.totalPages || 1)
+    : (parentCategoryData?.pagination?.totalPages || 1);
+
+  const handleSelectParentCategory = (category: Category) => {
+    setSelectedParentCategory(category);
+    setSubCategoryPage(1);
+  };
+
+  const handleBackToParents = () => {
+    setSelectedParentCategory(null);
+    setSubCategoryPage(1);
+  };
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const carouselItems = recentActivityCategories;
 
@@ -344,10 +373,13 @@ const Dashboard = (props: Props) => {
             categoryDocs={categoryDocs}
             scrollContainerRef={scrollContainerRef}
             scrollCarousel={scrollCarousel}
-            categoryPage={categoryPage}
-            setCategoryPage={setCategoryPage}
+            categoryPage={activeCategoryPage}
+            setCategoryPage={setActiveCategoryPage}
             totalPages={totalPages}
             onCategoryClick={handleFindExpert}
+            selectedParentCategory={selectedParentCategory}
+            onSelectParentCategory={handleSelectParentCategory}
+            onBackToParents={handleBackToParents}
           />
         )
 

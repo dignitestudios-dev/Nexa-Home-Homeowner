@@ -144,7 +144,12 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
     return new Date(t.getFullYear(), t.getMonth(), 1);
   });
 
-  const { data: categoryData, isLoading: isCategoriesLoading } = useGetCategories({ page: categoryPage, limit: 15, search: debouncedSearch });
+  const { data: categoryData, isLoading: isCategoriesLoading } = useGetCategories({
+    page: categoryPage,
+    limit: 15,
+    search: debouncedSearch,
+    ...(data.parentCategoryId ? { parentId: data.parentCategoryId } : {}),
+  });
   const { data: addressData } = useGetAddresses();
   const addresses = addressData?.data?.addresses ?? [];
   const addressOptions = addresses.map((a) => ({ label: `${a.label}: ${a.address}, ${a.city}`, value: a._id }));
@@ -289,7 +294,21 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-12">
           <div>
-            {/* Category */}
+            {/* Parent Category (Read-only when pre-selected from Dashboard) */}
+            {data.parentCategoryName && (
+              <div className="flex flex-col gap-2 w-full my-4">
+                <Label className="font-medium text-base leading-[18px]">Category</Label>
+                <input
+                  type="text"
+                  readOnly
+                  disabled
+                  value={data.parentCategoryName}
+                  className="flex h-12 w-full items-center rounded-[12px] bg-[#F8F8F8] border border-slate-200/70 px-4 text-base text-[#181818]/70 shadow-[0_1px_2px_rgba(0,0,0,0.05)] cursor-not-allowed select-none focus:outline-none"
+                />
+              </div>
+            )}
+
+            {/* Category / Subcategory */}
             <div className="flex flex-col gap-2 w-full my-4">
               <Label className="font-medium text-base leading-[18px]">Select Service <span className="text-red-500">*</span></Label>
               <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
