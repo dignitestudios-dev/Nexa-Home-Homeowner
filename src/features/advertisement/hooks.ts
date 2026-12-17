@@ -26,21 +26,21 @@ export interface GetAdFeedResponse {
   }
 }
 
-export function useGetAdFeed(categoryId?: string, addressId?: string) {
+export function useGetAdFeed(
+  categoryId?: string,
+  addressId?: string,
+  platform: string = 'mobile'
+) {
   return useQuery<GetAdFeedResponse>({
-    queryKey: ['advertisement-feed', categoryId, addressId],
+    queryKey: ['advertisement-feed', categoryId, addressId, platform],
     queryFn: async () => {
-      let url = '/advertisement/feed';
-      const params = new URLSearchParams();
-      if (categoryId) params.append('categoryId', categoryId);
-      if (addressId) params.append('addressId', addressId);
-      
-      const queryString = params.toString();
-      if (queryString) {
-        url += `?${queryString}`;
-      }
-
-      const res = await apiClient.get<GetAdFeedResponse>(url)
+      const res = await apiClient.get<GetAdFeedResponse>('/advertisement/feed', {
+        params: {
+          ...(categoryId ? { categoryId } : {}),
+          ...(addressId ? { addressId } : {}),
+          ...(platform ? { platform } : {}),
+        },
+      })
       return res.data
     },
   })

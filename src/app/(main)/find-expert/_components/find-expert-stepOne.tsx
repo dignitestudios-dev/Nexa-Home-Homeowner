@@ -99,7 +99,7 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
 
   const categoryId = watch("categoryId");
   const addressId = watch("addressId");
-  const { data: adData } = useGetAdFeed(categoryId, addressId);
+  const { data: adData } = useGetAdFeed(categoryId, addressId, "web");
   const ad = adData?.data?.advertisement;
   useEffect(() => {
     // onChange("title", watched.title ?? "");
@@ -613,9 +613,9 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
                 rel="noopener noreferrer"
                 className="relative block mt-6 rounded-xl overflow-hidden hover:opacity-90 transition-opacity group"
               >
-                {ad.media.mimetype.startsWith('video/') ? (
+                {ad.media?.mimetype?.startsWith('video/') ? (
                   <video
-                    src={ad.media.location}
+                    src={ad.media?.location}
                     className="w-full h-auto object-cover rounded-xl"
                     autoPlay
                     loop
@@ -623,7 +623,7 @@ export default function FindExpertStepOne({ data, onChange, onRemoveImage, onRem
                   />
                 ) : (
                   <img
-                    src={ad.media.location}
+                    src={ad.media?.location}
                     alt="Advertisement"
                     className="w-full h-[300px] object-cover rounded-xl"
                   />

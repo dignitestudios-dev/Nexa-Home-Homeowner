@@ -26,13 +26,22 @@ export default function DisclaimerDialog({
   const [consentChecked, setConsentChecked] = useState(false);
 
   const handleOpenChange = (isOpen: boolean) => {
+    if (!isOpen && isSubmitting) return;
     if (!isOpen) setConsentChecked(false);
     onOpenChange(isOpen);
   };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="relative fixed top-1/2 w-[420px]! max-w-[calc(100%-2rem)]! rounded-[24px] bg-white p-0 shadow-[0_20px_40px_rgba(0,0,0,0.12)]">
+      <DialogContent
+        onInteractOutside={(e) => {
+          if (isSubmitting) e.preventDefault();
+        }}
+        onEscapeKeyDown={(e) => {
+          if (isSubmitting) e.preventDefault();
+        }}
+        className="relative fixed top-1/2 w-[420px]! max-w-[calc(100%-2rem)]! rounded-[24px] bg-white p-0 shadow-[0_20px_40px_rgba(0,0,0,0.12)]"
+      >
         <div className="px-6 pt-8 pb-6">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4 text-center">

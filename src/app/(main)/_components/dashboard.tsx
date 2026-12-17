@@ -433,66 +433,62 @@ const Dashboard = (props: Props) => {
 
       {/* Jobs Awaiting Completion Popup */}
       <Dialog open={jobsCountPopupOpen} onOpenChange={setJobsCountPopupOpen}>
-        <DialogContent className="p-0 border-none shadow-xl rounded-[24px] bg-white w-[515px] max-w-[515px]! overflow-hidden">
-          {/* Icon circle */}
-          <div className="flex flex-col items-center px-[43px] pt-[34px] pb-[32px]">
-            <div
-              className="flex items-center justify-center rounded-full"
-              style={{ width: 80, height: 80, background: 'rgba(0, 88, 100, 0.06)' }}
-            >
-              {/* Tick icon */}
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M8 21L16 29L32 13"
-                  stroke="#005864"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+        <DialogContent className="p-0 border-none shadow-2xl rounded-[24px] bg-white w-[420px] max-w-[calc(100%-2rem)]! overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setJobsCountPopupOpen(false)}
+            className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer"
+            aria-label="Close dialog"
+          >
+            <X size={18} />
+          </button>
+
+          <div className="flex flex-col items-center px-7 pt-9 pb-7">
+            {/* Outer soft ring + inner solid teal circle with white checkmark */}
+            <div className="flex h-[74px] w-[74px] items-center justify-center rounded-full bg-[#005864]/10">
+              <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#005864] text-white shadow-xs">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
             </div>
 
             {/* Text block */}
-            <div className="flex flex-col items-center gap-4 mt-[22px] w-full">
-              <DialogTitle
-                className="text-center font-semibold text-[#181818] capitalize leading-[40px] tracking-[-0.008em]"
-                style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 32, lineHeight: '40px' }}
-              >
-                Mark Your Jobs As Completed
+            <div className="flex flex-col items-center gap-2 mt-5 w-full text-center">
+              <DialogTitle className="text-[22px] font-bold text-[#181818] tracking-tight leading-snug">
+                Mark your {(jobsCountData?.data?.count ?? 0) === 1 ? "job" : "jobs"} as completed
               </DialogTitle>
 
-              <DialogDescription
-                className="text-center text-[#676767] font-normal"
-                style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: 18, lineHeight: '160.5%' }}
-              >
-                You have {String(jobsCountData?.data?.count ?? 0).padStart(2, '0')} job{(jobsCountData?.data?.count ?? 0) !== 1 ? 's' : ''} waiting to be marked as complete.
+              <DialogDescription className="text-[14px] text-[#676767] font-normal leading-relaxed">
+                You have{" "}
+                <span className="font-semibold text-[#181818]">
+                  {jobsCountData?.data?.count ?? 0}{" "}
+                  {(jobsCountData?.data?.count ?? 0) === 1 ? "job" : "jobs"}
+                </span>{" "}
+                waiting to be marked as complete.
               </DialogDescription>
+            </div>
 
-              {/* Buttons */}
-              <div className="flex flex-row gap-4 w-full mt-2">
-                {/* Later */}
-                <button
-                  type="button"
-                  onClick={() => setJobsCountPopupOpen(false)}
-                  className="flex-1 h-[55px] flex items-center justify-center rounded-[8px] font-semibold text-[13px] text-[#005864] transition-colors hover:opacity-80"
-                  style={{ background: 'rgba(0, 88, 100, 0.06)', fontFamily: 'Plus Jakarta Sans, sans-serif', lineHeight: '16px' }}
-                >
-                  Later
-                </button>
+            {/* Buttons */}
+            <div className="grid grid-cols-2 gap-3 w-full mt-6">
+              <button
+                type="button"
+                onClick={() => setJobsCountPopupOpen(false)}
+                className="h-11 flex items-center justify-center rounded-[12px] font-semibold text-[14px] text-[#005864] bg-[#005864]/[0.06] hover:bg-[#005864]/[0.12] transition-colors cursor-pointer"
+              >
+                Later
+              </button>
 
-                {/* View Jobs */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setJobsCountPopupOpen(false);
-                    handleTabChange('Ongoing');
-                  }}
-                  className="flex-1 h-[55px] flex items-center justify-center rounded-[8px] font-semibold text-[13px] text-white bg-[#005864] hover:bg-[#004d57] transition-colors"
-                  style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', lineHeight: '16px' }}
-                >
-                  View Jobs
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setJobsCountPopupOpen(false);
+                  handleTabChange('Ongoing');
+                }}
+                className="h-11 flex items-center justify-center rounded-[12px] font-semibold text-[14px] text-white bg-[#005864] hover:bg-[#004752] shadow-sm transition-colors cursor-pointer"
+              >
+                View {(jobsCountData?.data?.count ?? 0) === 1 ? "job" : "jobs"}
+              </button>
             </div>
           </div>
         </DialogContent>
