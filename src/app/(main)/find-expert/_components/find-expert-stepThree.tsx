@@ -122,7 +122,11 @@ export default function FindExpertStepThree({ stepOneData, stepTwoData, matchedP
   return (
     <div className="min-h-screen">
       {isPending && (
-        <div className="fixed backdrop-blur-sm z-[9999999] inset-0 flex items-center justify-center">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+          className="fixed backdrop-blur-sm z-[9999999] inset-0 flex items-center justify-center pointer-events-auto"
+        >
           <Loader />
         </div>
       )}

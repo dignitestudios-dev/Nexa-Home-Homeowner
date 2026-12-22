@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { X } from "lucide-react";
 
@@ -11,25 +11,39 @@ interface SuccessDialogProps {
 }
 
 export default function SuccessDialog({ open, onOpenChange, onClose }: SuccessDialogProps) {
+  const hasRedirectedRef = useRef(false);
+
+  const triggerClose = () => {
+    if (hasRedirectedRef.current) return;
+    hasRedirectedRef.current = true;
+    onOpenChange(false);
+    onClose();
+  };
+
   useEffect(() => {
     if (!open) return;
+    hasRedirectedRef.current = false;
     const timer = setTimeout(() => {
-      onOpenChange(false);
-      onClose();
+      triggerClose();
     }, 1000);
     return () => clearTimeout(timer);
   }, [open]);
 
+  const handleOpenChange = (isOpen: boolean) => {
+    if (!isOpen) {
+      triggerClose();
+    } else {
+      onOpenChange(true);
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="relative top-1/2 fixed w-[415px]! max-w-[calc(100%-2rem)]! h-[318px] rounded-[24px] bg-white p-0 overflow-hidden">
         <button
           type="button"
-          onClick={() => {
-            onOpenChange(false);
-            onClose();
-          }}
-          className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#181818] hover:bg-[#F1F5F9]"
+          onClick={triggerClose}
+          className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full text-[#181818] hover:bg-[#F1F5F9]"
           aria-label="close"
         >
           <X className="h-5 w-5" />
